@@ -4,7 +4,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.MediaType;
-import org.springframework.http.client.HttpComponentsClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 import ru.practicum.dto.EndpointHitDto;
@@ -26,7 +25,6 @@ public class StatsClient {
     public StatsClient(@Value("${stats-server.url}") String serverUrl, RestClient.Builder builder) {
         this.restClient = builder
                 .baseUrl(serverUrl)
-                //.requestFactory(new HttpComponentsClientHttpRequestFactory())
                 .build();
     }
 
