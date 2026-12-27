@@ -10,10 +10,10 @@ import java.util.List;
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface CategoryMapper {
 
-    CategoryDto toDto(Category user);
+    CategoryDto toDto(Category category);
 
-    Category toEntity(CategoryDto userDto);
+    Category toEntity(CategoryDto categoryDto);
 
-    List<CategoryDto> toDtoList(List<Category> users);
+    List<CategoryDto> toDtoList(List<Category> categories);
 
 }

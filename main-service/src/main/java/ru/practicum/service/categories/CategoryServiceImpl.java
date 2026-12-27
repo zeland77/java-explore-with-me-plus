@@ -64,6 +64,6 @@ public class CategoryServiceImpl implements CategoryService {
 
     private Category findById(Long id) {
         return categoryRepository.findById(id)
-                .orElseThrow(() -> new NotFoundException("Пользователь с id = " + id + " не найден"));
+                .orElseThrow(() -> new NotFoundException("Категория с id = " + id + " не найдена"));
     }
 }

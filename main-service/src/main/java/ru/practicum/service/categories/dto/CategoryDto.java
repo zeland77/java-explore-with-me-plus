@@ -9,6 +9,6 @@ public class CategoryDto {
     private Long id;
 
     @NotBlank(message = "Имя не должно быть пустым")
-    @Size(min = 2, max = 250, message = "Имя должно быть от 2 до 250 символов")
+    @Size(min = 1, max = 50, message = "Имя должно быть от 1 до 50 символов")
     private String name;
 }
