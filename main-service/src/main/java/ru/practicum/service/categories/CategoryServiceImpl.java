@@ -7,12 +7,26 @@ import ru.practicum.service.categories.dto.CategoryDto;
 import ru.practicum.service.categories.model.Category;
 import ru.practicum.service.exception.NotFoundException;
 
+import java.util.List;
+
 @Slf4j
 @Service
 @RequiredArgsConstructor
 public class CategoryServiceImpl implements CategoryService {
     private final CategoryRepository categoryRepository;
     private final CategoryMapper categoryMapper;
+
+    @Override
+    public List<CategoryDto> getCategories(Long size, Long from) {
+        List<Category> categories = categoryRepository.findAll(from, size);
+
+        return categoryMapper.toDtoList(categories);
+    }
+
+    @Override
+    public CategoryDto getById(Long catId) {
+        return categoryMapper.toDto(findById(catId));
+    }
 
     @Override
     public CategoryDto addNew(CategoryDto categoryDto) {
