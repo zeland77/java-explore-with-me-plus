@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 
 import java.util.Map;
 
-@RestControllerAdvice
+@RestControllerAdvice(basePackages = "ru.practicum.server")
 public class ErrorHandler {
 
     @ExceptionHandler({ValidationException.class,
