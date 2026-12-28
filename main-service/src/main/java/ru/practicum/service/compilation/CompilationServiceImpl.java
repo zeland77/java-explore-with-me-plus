@@ -77,6 +77,25 @@ public class CompilationServiceImpl implements CompilationService {
         return compilationMapper.toDto(updatedCompilation);
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public List<CompilationDto> getCompilations(Boolean pinned, Long from, Long size) {
+        log.info("Попытка получить подборки");
+
+        if (pinned == null) {
+            return compilationMapper.toDtoList(compilationRepository.findAll(from, size));
+        }
+        return compilationMapper.toDtoList(compilationRepository.findAllByPinned(pinned, from, size));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public CompilationDto getById(Long compId) {
+        log.info("Попытка получить подборку с id = {}", compId);
+
+        return compilationMapper.toDto(findById(compId));
+    }
+
     private Compilation findById(Long id) {
         return compilationRepository.findById(id)
                 .orElseThrow(() -> new NotFoundException("Подборка с id = " + id + " не найдена"));
