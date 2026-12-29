@@ -10,22 +10,22 @@ import java.util.List;
 public interface UserRepository extends JpaRepository<User, Long> {
 
     @Query(value = """
-        SELECT *
-        FROM users u
-        ORDER BY u.id ASC
-        LIMIT :size OFFSET :from
-        """, nativeQuery = true)
+            SELECT *
+            FROM users u
+            ORDER BY u.id ASC
+            LIMIT :size OFFSET :from
+            """, nativeQuery = true)
     List<User> findAll(@Param("from") Long from,
                        @Param("size") Long size);
 
     @Query(value = """
-        SELECT *
-        FROM users u
-        WHERE u.id IN (:ids)
-        ORDER BY u.id ASC
-        LIMIT :size OFFSET :from
-        """, nativeQuery = true)
+            SELECT *
+            FROM users u
+            WHERE u.id IN (:ids)
+            ORDER BY u.id ASC
+            LIMIT :size OFFSET :from
+            """, nativeQuery = true)
     List<User> findAllByIds(@Param("ids") List<Long> ids,
-                                   @Param("from") Long from,
-                                   @Param("size") Long size);
+                            @Param("from") Long from,
+                            @Param("size") Long size);
 }
